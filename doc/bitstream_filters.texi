@@ -612,6 +612,25 @@ For example, to remux 30 MB/sec NTSC IMX to MOV:
 ffmpeg -i input.mxf -c copy -bsf:v imxdump -tag:v mx3n output.mov
 @end example
 
+@section latm2aac
+
+Convert AAC transported in LATM/LOAS (as used by DVB broadcast streams)
+to raw AAC packets, without re-encoding.
+
+This filter extracts the raw AAC payload from each LATM AudioMuxElement
+and exports the in-band AudioSpecificConfig as extradata, so that
+broadcast audio streams can be copied into MOV/MP4 files and related
+formats such as M4A, which do not support the LATM syntax.
+
+For example, to remux the audio of a DVB capture into MP4:
+
+@example
+ffmpeg -i input.ts -map 0:a -c copy -bsf:a latm2aac output.m4a
+@end example
+
+Only the broadcast profile of LATM is supported: one program with one
+layer and no subframes.
+
 @section mjpeg2jpeg
 
 Convert MJPEG/AVI1 packets to full JPEG/JFIF packets.
